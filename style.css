@@ -656,25 +656,21 @@ body {
         transition: none;
     }
 }
-@media (hover: none) {
+/* SINGLE CARD TOUCH GLOW */
 
-    .service-card,
-    .project-card,
-    .process-card {
-        box-shadow: none !important;
-        border: 1px solid rgba(0, 191, 255, 0.5);
-    }
-
-    .service-card:active,
-    .project-card:active,
-    .process-card:active {
-        border-color: #00c8ff !important;
-
-        box-shadow:
-            0 0 10px #00bfff,
-            0 0 20px rgba(138, 43, 255, 0.8),
-            inset 0 0 12px rgba(0, 191, 255, 0.2) !important;
-    }
+.service-card,
+.project-card,
+.process-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
+
+.touch-glow {
+    border: 1px solid #00c8ff !important;
+    box-shadow:
+        0 0 10px #00bfff,
+        0 0 20px rgba(138, 43, 255, 0.8),
+        inset 0 0 12px rgba(0, 191, 255, 0.2) !important;
+}
+
 
 
