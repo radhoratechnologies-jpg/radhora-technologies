@@ -429,3 +429,230 @@ body {
         align-items: flex-start;
     }
 }
+/* RADHORA 3D GLOBE */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+#globe-container {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 480px;
+    height: 480px;
+    z-index: 1;
+}
+
+#globe-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+@media (max-width: 768px) {
+
+    #globe-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        height: 300px;
+        margin-top: 25px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* RADHORA NEON PURPLE-CYAN EFFECTS */
+
+#globe-container {
+    filter:
+        drop-shadow(0 0 15px rgba(0, 191, 255, 0.5))
+        drop-shadow(0 0 30px rgba(155, 0, 255, 0.35));
+}
+
+.hero {
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(100, 0, 255, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(0, 191, 255, 0.10),
+            transparent 40%
+        );
+}
+/* RADHORA AI FLOATING PARTICLES */
+
+#particles-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.ai-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #00c8ff;
+    box-shadow:
+        0 0 8px #00c8ff,
+        0 0 16px #8a2bff;
+    animation: particleFloat 6s infinite ease-in-out;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(-70px) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-140px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .ai-particle {
+        width: 3px;
+        height: 3px;
+    }
+}
+/* RADHORA 3D SERVICE CARD EFFECT */
+
+.service-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    perspective: 1000px;
+}
+
+@media (hover: hover) {
+    .service-card:hover {
+        transform: perspective(1000px) rotateY(5deg) rotateX(5deg) translateY(-8px);
+        box-shadow:
+            0 15px 35px rgba(0, 191, 255, 0.2),
+            0 0 20px rgba(140, 0, 255, 0.15);
+    }
+}
+
+.service-card h3 {
+    transform: translateZ(20px);
+}
+
+.service-card p {
+    transform: translateZ(10px);
+}
+/* RADHORA LOGO GLOW ANIMATION */
+
+.logo img {
+    transition: all 0.4s ease;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+    from {
+        filter: drop-shadow(0 0 4px #00bfff);
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 12px #00bfff)
+            drop-shadow(0 0 18px #8a2bff);
+    }
+}
+/* SERVICE CARD NEON BORDER */
+
+.service-card {
+    border: 1px solid rgba(0, 191, 255, 0.5);
+    transition: all 0.4s ease;
+}
+
+@media (hover: hover) {
+    .service-card:hover {
+        border-color: #00c8ff;
+        box-shadow:
+            0 0 10px #00bfff,
+            0 0 20px rgba(138, 43, 255, 0.6),
+            inset 0 0 12px rgba(0, 191, 255, 0.12);
+    }
+}
+/* OUR WORK - NEON BORDER LIGHTING */
+
+.project-card {
+    border: 1px solid rgba(0, 191, 255, 0.5);
+    transition: all 0.4s ease;
+}
+
+@media (hover: hover) {
+    .project-card:hover {
+        border-color: #00c8ff;
+        box-shadow:
+            0 0 10px #00bfff,
+            0 0 22px rgba(138, 43, 255, 0.7),
+            inset 0 0 15px rgba(0, 191, 255, 0.12);
+        transform: translateY(-7px);
+    }
+}
+/* OUR APPROACH - NEON LIGHTING */
+
+.process-card {
+    border: 1px solid rgba(0, 191, 255, 0.5);
+    transition: all 0.4s ease;
+}
+
+@media (hover: hover) {
+    .process-card:hover {
+        border-color: #00c8ff;
+        box-shadow:
+            0 0 10px #00bfff,
+            0 0 22px rgba(138, 43, 255, 0.7),
+            inset 0 0 15px rgba(0, 191, 255, 0.12);
+        transform: translateY(-7px);
+    }
+}
+/* RADHORA SMOOTH SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

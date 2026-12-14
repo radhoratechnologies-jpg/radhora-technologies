@@ -9,6 +9,7 @@
 
     <meta name="description"
         content="RADHORA TECHNOLOGIES delivers software development, AI solutions, smart automation and digital products.">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -37,6 +38,7 @@
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
+        <div id="globe-container"></div>
 
         <div class="hero-content">
 
@@ -293,6 +295,149 @@
             });
         });
     </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const container = document.getElementById("globe-container");
+
+    if (!container || typeof THREE === "undefined") return;
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        1000
+    );
+
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+
+    container.appendChild(renderer.domElement);
+
+    const globe = new THREE.Group();
+    scene.add(globe);
+
+    const sphereGeometry = new THREE.SphereGeometry(1.5, 32, 32);
+
+    const sphereMaterial = new THREE.MeshBasicMaterial({
+        color: 0x008cff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.65
+    });
+
+    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+    globe.add(sphere);
+
+    const innerGeometry = new THREE.SphereGeometry(1.43, 32, 32);
+
+    const innerMaterial = new THREE.MeshBasicMaterial({
+        color: 0x061a35,
+        transparent: true,
+        opacity: 0.35
+    });
+
+    const innerSphere = new THREE.Mesh(innerGeometry, innerMaterial);
+    globe.add(innerSphere);
+
+    const light = new THREE.PointLight(0x00bfff, 2);
+    light.position.set(3, 3, 3);
+    scene.add(light);
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        globe.rotation.y += 0.003;
+        globe.rotation.x += 0.001;
+
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener("resize", function () {
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        if (!width || !height) return;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+    });
+
+});
+</script>
+<div id="particles-container"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const container = document.getElementById("particles-container");
+
+    if (!container) return;
+
+    for (let i = 0; i < 35; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "ai-particle";
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.top = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 6 + "s";
+        particle.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        container.appendChild(particle);
+    }
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const elements = document.querySelectorAll(
+        ".section-heading, .services-container, .projects-container, .process-container"
+    );
+
+    if (!("IntersectionObserver" in window)) return;
+
+    elements.forEach(element => {
+        element.classList.add("reveal");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
+</script>
 
 </body>
 </html>
