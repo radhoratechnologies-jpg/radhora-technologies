@@ -438,6 +438,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+<script>
+const cards = document.querySelectorAll(
+    '.service-card, .project-card, .process-card'
+);
+
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+
+        cards.forEach(item => {
+            item.classList.remove('touch-glow');
+        });
+
+        card.classList.add('touch-glow');
+
+    });
+});
+</script>
 
 </body>
 </html>
