@@ -134,23 +134,27 @@
 
         <div class="projects-container">
 
-            <div class="project-card">
-                <h3>Business Websites</h3>
-                <p>Modern and responsive websites for businesses and brands.</p>
-                <span>Web Development</span>
-            </div>
+            <div class="projects-wheel">
 
-            <div class="project-card">
-                <h3>AI-Powered Solutions</h3>
-                <p>Future-focused intelligent solutions for everyday challenges.</p>
-                <span>Artificial Intelligence</span>
-            </div>
+    <button class="project-card" type="button">
+        <h3>Business Websites</h3>
+        <p>Modern and responsive websites for businesses and brands.</p>
+        <span>Web Development</span>
+    </button>
 
-            <div class="project-card">
-                <h3>Smart Digital Tools</h3>
-                <p>Digital tools designed to simplify tasks and improve productivity.</p>
-                <span>Digital Innovation</span>
-            </div>
+    <button class="project-card" type="button">
+        <h3>AI-Powered Solutions</h3>
+        <p>Future-focused intelligent solutions for everyday challenges.</p>
+        <span>Artificial Intelligence</span>
+    </button>
+
+    <button class="project-card" type="button">
+        <h3>Smart Digital Tools</h3>
+        <p>Digital tools designed to simplify tasks and improve productivity.</p>
+        <span>Digital Innovation</span>
+    </button>
+
+</div>
 
         </div>
 
@@ -455,6 +459,139 @@ cards.forEach(card => {
     });
 });
 </script>
+<script>
+(() => {
 
+    const wheel = document.querySelector('.projects-wheel');
+    console.log("RADHORA WHEEL WORKING");
+
+    if (!wheel) return;
+
+    const cards = wheel.querySelectorAll('.project-card');
+
+    let angle = 0;
+    let dragging = false;
+    let startX = 0;
+    let moved = false;
+    let activeCard = null;
+
+    function arrangeCards() {
+
+        const radius = window.innerWidth <= 600 ? 150 : 220;
+        const step = 360 / cards.length;
+
+        cards.forEach((card, index) => {
+
+            const rotation = angle + index * step;
+            const radians = rotation * Math.PI / 180;
+
+            const x = Math.sin(radians) * radius;
+            const z = Math.cos(radians) * radius;
+
+            card.style.transform =
+                `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px)`;
+
+            card.style.zIndex = Math.round(z + radius);
+
+            card.style.opacity = "1";
+
+        });
+    }
+
+    function rotateToCard(index) {
+
+        const step = 360 / cards.length;
+
+        let target = -index * step;
+
+        target += Math.round((angle - target) / 360) * 360;
+
+        const start = angle;
+        const difference = target - start;
+
+        const duration = 600;
+        const startTime = performance.now();
+
+        function animate(time) {
+
+            const progress = Math.min(
+                (time - startTime) / duration, 1
+            );
+
+            const ease = 1 - Math.pow(1 - progress, 3);
+
+            angle = start + difference * ease;
+
+            arrangeCards();
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    arrangeCards();
+
+    wheel.addEventListener('pointerdown', (e) => {
+
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+
+        activeCard = e.target.closest('.project-card');
+
+        wheel.setPointerCapture(e.pointerId);
+
+    });
+
+    wheel.addEventListener('pointermove', (e) => {
+
+        if (!dragging) return;
+
+        const difference = e.clientX - startX;
+
+        if (Math.abs(difference) > 3) {
+            moved = true;
+        }
+
+        angle += difference * 0.5;
+
+        startX = e.clientX;
+
+        arrangeCards();
+
+    });
+
+    wheel.addEventListener('pointerup', () => {
+
+        if (!dragging) return;
+
+        dragging = false;
+
+        if (!moved && activeCard) {
+
+            const index = Array.from(cards).indexOf(activeCard);
+
+            rotateToCard(index);
+
+        }
+
+        activeCard = null;
+
+    });
+
+    wheel.addEventListener('pointercancel', () => {
+
+        dragging = false;
+        activeCard = null;
+
+    });
+
+    window.addEventListener('resize', arrangeCards);
+
+})()
+</script>
 </body>
 </html>
