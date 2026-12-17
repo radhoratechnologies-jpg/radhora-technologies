@@ -933,6 +933,24 @@ body {
         height: auto;
     }
 }
+@media (max-width: 768px) {
+
+    .hero-robot-container {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        min-height: 250px !important;
+        width: 100% !important;
+    }
+
+    .hero-robot {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 280px !important;
+        height: auto !important;
+    }
+}
 
 
 
