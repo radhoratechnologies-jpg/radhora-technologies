@@ -36,33 +36,38 @@
     </header>
 
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <div id="globe-container"></div>
+   <!-- HERO SECTION -->
+<section class="hero" id="home">
 
-        <div class="hero-content">
+    <div class="hero-robot-container">
+        <img src="images/ai-robot.png"
+             alt="RADHORA AI Robot"
+             class="hero-robot">
+    </div>
 
-            <p class="hero-tag">WELCOME TO RADHORA TECHNOLOGIES</p>
+    <div class="hero-content">
 
-            <h1>
-                Building Technology
-                <span>Beyond Limits.</span>
-            </h1>
+        <p class="hero-tag">WELCOME TO RADHORA TECHNOLOGIES</p>
 
-            <p class="hero-description">
-                We create innovative digital solutions through
-                software development, artificial intelligence,
-                smart automation and digital products.
-            </p>
+        <h1>
+            Building Technology
+            <span>Beyond Limits.</span>
+        </h1>
 
-            <div class="hero-buttons">
-                <a href="#services" class="primary-btn">Explore Our Solutions</a>
-                <a href="#about" class="secondary-btn">Discover RADHORA</a>
-            </div>
+        <p class="hero-description">
+            We create innovative digital solutions through
+            software development, artificial intelligence,
+            smart automation and digital products.
+        </p>
 
+        <div class="hero-buttons">
+            <a href="#services" class="primary-btn">Explore Our Solutions</a>
+            <a href="#about" class="secondary-btn">Discover RADHORA</a>
         </div>
 
-    </section>
+    </div>
+
+</section>
     <!-- ABOUT SECTION -->
     <section class="about-section" id="about">
 
@@ -133,6 +138,7 @@
         </div>
 
         <div class="projects-container">
+            <div id="projects-globe"></div>
 
             <div class="projects-wheel">
 
@@ -460,138 +466,79 @@ cards.forEach(card => {
 });
 </script>
 <script>
-(() => {
+document.addEventListener("DOMContentLoaded", function () {
 
-    const wheel = document.querySelector('.projects-wheel');
-    console.log("RADHORA WHEEL WORKING");
+    const container = document.getElementById("projects-globe");
 
-    if (!wheel) return;
+    if (!container || typeof THREE === "undefined") return;
 
-    const cards = wheel.querySelectorAll('.project-card');
+    const scene = new THREE.Scene();
 
-    let angle = 0;
-    let dragging = false;
-    let startX = 0;
-    let moved = false;
-    let activeCard = null;
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        1000
+    );
 
-    function arrangeCards() {
+    camera.position.z = 5;
 
-        const radius = window.innerWidth <= 600 ? 150 : 220;
-        const step = 360 / cards.length;
+    const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true
+    });
 
-        cards.forEach((card, index) => {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-            const rotation = angle + index * step;
-            const radians = rotation * Math.PI / 180;
+    renderer.setSize(
+        container.clientWidth,
+        container.clientHeight
+    );
 
-            const x = Math.sin(radians) * radius;
-            const z = Math.cos(radians) * radius;
+    container.appendChild(renderer.domElement);
 
-            card.style.transform =
-                `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px)`;
+    const globe = new THREE.Group();
+    scene.add(globe);
 
-            card.style.zIndex = Math.round(z + radius);
+    const geometry = new THREE.SphereGeometry(1.5, 48, 48);
 
-            card.style.opacity = "1";
+    const material = new THREE.MeshBasicMaterial({
+        color: 0x00bfff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.8
+    });
 
-        });
-    }
+    const sphere = new THREE.Mesh(geometry, material);
+    globe.add(sphere);
 
-    function rotateToCard(index) {
-
-        const step = 360 / cards.length;
-
-        let target = -index * step;
-
-        target += Math.round((angle - target) / 360) * 360;
-
-        const start = angle;
-        const difference = target - start;
-
-        const duration = 600;
-        const startTime = performance.now();
-
-        function animate(time) {
-
-            const progress = Math.min(
-                (time - startTime) / duration, 1
-            );
-
-            const ease = 1 - Math.pow(1 - progress, 3);
-
-            angle = start + difference * ease;
-
-            arrangeCards();
-
-            if (progress < 1) {
-                requestAnimationFrame(animate);
-            }
-        }
-
+    function animate() {
         requestAnimationFrame(animate);
+
+        globe.rotation.y += 0.003;
+        globe.rotation.x += 0.001;
+
+        renderer.render(scene, camera);
     }
 
-    arrangeCards();
+    animate();
 
-    wheel.addEventListener('pointerdown', (e) => {
+    window.addEventListener("resize", function () {
 
-        dragging = true;
-        moved = false;
-        startX = e.clientX;
+        const width = container.clientWidth;
+        const height = container.clientHeight;
 
-        activeCard = e.target.closest('.project-card');
+        if (!width || !height) return;
 
-        wheel.setPointerCapture(e.pointerId);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
 
-    });
-
-    wheel.addEventListener('pointermove', (e) => {
-
-        if (!dragging) return;
-
-        const difference = e.clientX - startX;
-
-        if (Math.abs(difference) > 3) {
-            moved = true;
-        }
-
-        angle += difference * 0.5;
-
-        startX = e.clientX;
-
-        arrangeCards();
+        renderer.setSize(width, height);
 
     });
 
-    wheel.addEventListener('pointerup', () => {
-
-        if (!dragging) return;
-
-        dragging = false;
-
-        if (!moved && activeCard) {
-
-            const index = Array.from(cards).indexOf(activeCard);
-
-            rotateToCard(index);
-
-        }
-
-        activeCard = null;
-
-    });
-
-    wheel.addEventListener('pointercancel', () => {
-
-        dragging = false;
-        activeCard = null;
-
-    });
-
-    window.addEventListener('resize', arrangeCards);
-
-})()
+});
 </script>
+
 </body>
 </html>
