@@ -109,16 +109,17 @@ body {
 /* ROBOT IMAGE */
 
 .hero-robot {
+    display: block;
     width: 100%;
     max-width: 430px;
     height: auto;
+    min-height: 300px;
     object-fit: contain;
 
     filter: drop-shadow(0 0 25px rgba(0, 191, 255, 0.35));
 
     animation: robotFloat 4s ease-in-out infinite;
 }
-
 /* FLOATING ANIMATION */
 
 @keyframes robotFloat {
